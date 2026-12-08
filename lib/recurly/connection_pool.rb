@@ -16,7 +16,7 @@ module Recurly
       end
 
       # create connection if the pool was empty
-      http ||= init_http_connection(uri, keep_alive_timeout, ca_file)
+      http ||= init_http_connection(uri, keep_alive_timeout, ca_file: ca_file)
 
       response = yield http
 
@@ -29,7 +29,7 @@ module Recurly
       response
     end
 
-    def init_http_connection(uri, keep_alive_timeout, ca_file)
+    def init_http_connection(uri, keep_alive_timeout, ca_file: nil)
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = uri.scheme == "https"
       http.ca_file = ca_file

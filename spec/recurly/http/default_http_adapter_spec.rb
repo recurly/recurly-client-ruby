@@ -4,9 +4,7 @@ RSpec.describe Recurly::HTTP::DefaultHttpAdapter do
   let(:keep_alive_timeout) { 600 }
   let(:url) { "https://v3.recurly.com/accounts/code-benjamin-du-monde" }
   let(:net_http) do
-    Recurly::ConnectionPool.new.init_http_connection(
-      URI.parse(Recurly::Client::API_HOSTS[:us]), keep_alive_timeout, Recurly::Client::CA_FILE
-    )
+    Recurly::ConnectionPool.new.init_http_connection(URI.parse(Recurly::Client::API_HOSTS[:us]), keep_alive_timeout)
   end
   let(:connection_pool) do
     pool = double("ConnectionPool")
@@ -14,7 +12,7 @@ RSpec.describe Recurly::HTTP::DefaultHttpAdapter do
     pool
   end
   subject(:adapter) do
-    described_class.new(connection_pool: connection_pool, keep_alive_timeout: keep_alive_timeout, ca_file: Recurly::Client::CA_FILE)
+    described_class.new(connection_pool: connection_pool, keep_alive_timeout: keep_alive_timeout)
   end
 
   def net_response(klass, code, message, body:, content_type: "application/json; charset=utf-8")
@@ -28,8 +26,7 @@ RSpec.describe Recurly::HTTP::DefaultHttpAdapter do
   describe "constructor default timeouts" do
     it "treats read_timeout: and open_timeout: as SECONDS, matching the per-request override unit" do
       adapter = described_class.new(
-        connection_pool: connection_pool, keep_alive_timeout: keep_alive_timeout,
-        ca_file: Recurly::Client::CA_FILE, read_timeout: 60, open_timeout: 20,
+        connection_pool: connection_pool, keep_alive_timeout: keep_alive_timeout, read_timeout: 60, open_timeout: 20,
       )
       expect(adapter.instance_variable_get(:@read_timeout)).to eq(60)
       expect(adapter.instance_variable_get(:@open_timeout)).to eq(20)
