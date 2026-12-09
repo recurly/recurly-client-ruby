@@ -34,6 +34,14 @@ module Recurly
       #   @return [CouponDiscount] Details of the discount a coupon applies. Will contain a `type` property and one of the following properties: `percent`, `fixed`, `trial`.
       define_attribute :discount, :CouponDiscount
 
+      # @!attribute discount_application_mode
+      #   @return [String] How the discount applies over the life of a redemption.
+      define_attribute :discount_application_mode, String
+
+      # @!attribute discount_periods
+      #   @return [Integer] Number of discount periods for draw-down application mode with a time-limited duration. Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1, maximum 9999.
+      define_attribute :discount_periods, Integer
+
       # @!attribute duration
       #   @return [String] - "single_use" coupons applies to the first invoice only. - "temporal" coupons will apply to invoices for the duration determined by the `temporal_unit` and `temporal_amount` attributes.
       define_attribute :duration, String

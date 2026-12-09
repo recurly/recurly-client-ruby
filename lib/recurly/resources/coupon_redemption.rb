@@ -22,6 +22,10 @@ module Recurly
       #   @return [String] 3-letter ISO 4217 currency code.
       define_attribute :currency, String
 
+      # @!attribute discount_period_ends_at
+      #   @return [DateTime] The end of the current discount period for a draw_down application mode coupon with a time-limited duration. Null when the coupon does not use the draw_down application mode with a time-limited duration.
+      define_attribute :discount_period_ends_at, DateTime
+
       # @!attribute discounted
       #   @return [Float] The amount that was discounted upon the application of the coupon, formatted with the currency.
       define_attribute :discounted, Float
@@ -33,6 +37,10 @@ module Recurly
       # @!attribute object
       #   @return [String] Will always be `coupon`.
       define_attribute :object, String
+
+      # @!attribute remaining_discount
+      #   @return [Float] The remaining discount budget of a draw_down application mode coupon, formatted with the currency. Null when the coupon does not use the draw_down application mode or its budget resets each billing period.
+      define_attribute :remaining_discount, Float
 
       # @!attribute remaining_duration
       #   @return [CouponRedemptionRemainingDuration]

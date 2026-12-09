@@ -23,7 +23,7 @@ module Recurly
       define_attribute :first_name, String
 
       # @!attribute gateway_code
-      #   @return [String] An identifier for a specific payment gateway.
+      #   @return [String] Required unless `number` is supplied — a full PAN is not constrained to a specific gateway, so `gateway_code` is optional in that case. Depending on dunning campaign configuration, `gateway_code` may be required even when `number` is supplied, since the recovery transaction is attributed to a specific gateway.
       define_attribute :gateway_code, String
 
       # @!attribute ip_address
@@ -34,16 +34,24 @@ module Recurly
       #   @return [String] Last name
       define_attribute :last_name, String
 
+      # @!attribute month
+      #   @return [String] Required when `number` is supplied.
+      define_attribute :month, String
+
       # @!attribute network_transaction_id
-      #   @return [String] Network transaction ID from the previous customer-in-session subscription signup or billing info storage.  - 10-15 alphanumeric characters for Mastercard - 14-15 alphanumeric for Visa - 15 digits for all other brands - 16 alphanumeric characters for Cartes Bancaires, which are processed as Visa or Mastercard
+      #   @return [String] Network transaction ID from the previous customer-in-session subscription signup or billing info storage. Required when `number` is supplied.  - 10-15 alphanumeric characters for Mastercard - 14-15 alphanumeric for Visa - 15 digits for all other brands - 16 alphanumeric characters for Cartes Bancaires, which are processed as Visa or Mastercard
       define_attribute :network_transaction_id, String
 
+      # @!attribute number
+      #   @return [String] Full card number (PAN). Spaces and dashes are accepted. When supplied, `month`, `year` and `network_transaction_id` are required, and `payment_method` is not accepted.
+      define_attribute :number, String
+
       # @!attribute payment_gateway_references
-      #   @return [Array[PaymentGatewayReferences]] Array of Payment Gateway References, each a reference to a third-party gateway object of varying types.
+      #   @return [Array[PaymentGatewayReferences]] Array of Payment Gateway References, each a reference to a third-party gateway object of varying types. Cannot be combined with `number`.
       define_attribute :payment_gateway_references, Array, { :item_type => :PaymentGatewayReferences }
 
       # @!attribute payment_method
-      #   @return [RecoveryPaymentMethodCreate] Merchant-supplied fallback payment method metadata. Recurly's own gateway-token lookup is authoritative and will override any of these fields it can determine itself; these fields are only used to fill gaps when that lookup is unavailable.
+      #   @return [RecoveryPaymentMethodCreate] Merchant-supplied fallback payment method metadata. Recurly's own gateway-token lookup is authoritative and will override any of these fields it can determine itself; these fields are only used to fill gaps when that lookup is unavailable. Not accepted when `number` is supplied.
       define_attribute :payment_method, :RecoveryPaymentMethodCreate
 
       # @!attribute primary_payment_method
@@ -53,6 +61,10 @@ module Recurly
       # @!attribute transactions
       #   @return [Array[RecoveryTransactionCreate]] Transactions from previous collection attempts for this payment method. Optional, unless this billing_info is the primary payment method and the account's dunning campaign skips Recurly's own retry attempts entirely -- in that case at least one entry is required.
       define_attribute :transactions, Array, { :item_type => :RecoveryTransactionCreate }
+
+      # @!attribute year
+      #   @return [String] Required when `number` is supplied.
+      define_attribute :year, String
     end
   end
 end
