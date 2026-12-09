@@ -1,3 +1,3 @@
 module Recurly
-  VERSION = "4.86.0"
+  VERSION = "4.87.0"
 end

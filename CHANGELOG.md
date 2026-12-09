@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.87.0](https://github.com/recurly/recurly-client-ruby/tree/4.87.0) (2026-12-09)
+
+[Full Changelog](https://github.com/recurly/recurly-client-ruby/compare/4.86.0...4.87.0)
+
+
+**Merged Pull Requests**
+
+- Generated Latest Changes for v2021-02-25 [#981](https://github.com/recurly/recurly-client-ruby/pull/981) ([recurly-integrations](https://github.com/recurly-integrations))
+- chore: remove CA file [#979](https://github.com/recurly/recurly-client-ruby/pull/979) ([cbarton](https://github.com/cbarton))
+
+
+
 ## [4.86.0](https://github.com/recurly/recurly-client-ruby/tree/4.86.0) (2026-10-30)
 
 [Full Changelog](https://github.com/recurly/recurly-client-ruby/compare/4.85.1...4.86.0)
