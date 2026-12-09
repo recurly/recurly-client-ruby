@@ -30,9 +30,17 @@ module Recurly
       #   @return [Array[CouponPricing]] Fixed discount currencies by currency. Required if the coupon type is `fixed`. This parameter should contain the coupon discount values
       define_attribute :currencies, Array, { :item_type => :CouponPricing }
 
+      # @!attribute discount_application_mode
+      #   @return [String] How the discount applies over the life of a redemption. Immutable after creation.
+      define_attribute :discount_application_mode, String
+
       # @!attribute discount_percent
       #   @return [Integer] The percent of the price discounted by the coupon.  Required if `discount_type` is `percent`.
       define_attribute :discount_percent, Integer
+
+      # @!attribute discount_periods
+      #   @return [Integer] Number of discount periods for draw-down application mode with a time-limited duration. Required when discount_application_mode is draw_down and the duration is temporal. Minimum 1, maximum 9999. Immutable after creation.
+      define_attribute :discount_periods, Integer
 
       # @!attribute discount_type
       #   @return [String] The type of discount provided by the coupon (how the amount discounted is calculated)
