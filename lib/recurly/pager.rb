@@ -102,8 +102,8 @@ module Recurly
     def page_enumerator
       Enumerator.new do |yielder|
         loop do
-          # Pass in @options when requesting the first page (@data.empty?)
-          next_options = @data.empty? ? @options : @options.merge(params: {})
+          # Pass in @options when requesting the first page (@next == @path)
+          next_options = @next == @path ? @options : @options.merge(params: {})
           fetch_next!(next_options)
           yielder << data
           unless has_more?

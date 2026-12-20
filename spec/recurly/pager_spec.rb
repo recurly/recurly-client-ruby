@@ -76,6 +76,19 @@ RSpec.describe Recurly::Pager do
       page
     end
 
+    describe "iterating after #first" do
+      it "should request the first page with the original params" do
+        requests = []
+        allow(client).to receive(:get) do |url, opts|
+          requests << [url, opts[:params]]
+          done_response
+        end
+        subject.first
+        subject.each { |item| }
+        expect(requests.last).to eq(["/next_url", { a: 1, b: "testing" }])
+      end
+    end
+
     describe "#each_page" do
       it "should present an enumerator pages" do
         expect(client).to receive(:get).exactly(3).times
